@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+out/
+config/local.env
+.DS_Store
+*.idb
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til

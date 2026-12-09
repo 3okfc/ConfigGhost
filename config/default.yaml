@@ -1,0 +1,23 @@
+# CAF Identifier Stage 1 (CCL): firmware unpacking and execution settings
+extract_tool: binwalk
+jobs: 1
+ida_path: ""
+
+# CAF Identifier Stage 2 (SAI, Section III-C and Appendix D).
+# Export CONFIGGHOST_LLM_API_KEY and CONFIGGHOST_LLM_MODEL before SAI.
+# The paper evaluated GPT-5.4 at temperature 0.0, which can be used directly
+# when available. Given rapid model iteration, the multi-provider adapter also
+# supports newer OpenAI models and alternative LLM APIs.
+llm:
+  provider: openai
+  model: ""
+  base_url: ""
+  api_key_env: CONFIGGHOST_LLM_API_KEY
+  allow_unauthenticated: false
+  thinking: enabled
+  reasoning_effort: high
+  timeout_seconds: 600
+
+# Base CAF read/write catalog merged with FBLG-recovered functions before Stage 2 (SGEC)
+catalog:
+  path: ""

@@ -1,0 +1,22 @@
+[project]
+name = "configghost"
+version = "0.1.0"
+description = "ConfigGhost: Uncovering Latent Configuration Vulnerabilities in IoT Firmware"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.0",
+    "pyyaml>=6.0",
+    "pyelftools>=0.30",
+]
+
+[project.scripts]
+configghost = "configghost.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

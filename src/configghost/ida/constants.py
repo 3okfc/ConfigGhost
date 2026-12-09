@@ -1,0 +1,170 @@
+"""Low-level I/O, global-state, and IPC/network primitive lists used during Hex-Rays feature extraction."""
+
+from __future__ import annotations
+
+NETWORK_FUNCS = {
+    "socket",
+    "bind",
+    "listen",
+    "accept",
+    "connect",
+    "send",
+    "recv",
+    "sendto",
+    "recvfrom",
+    "sendmsg",
+    "recvmsg",
+    "gethostbyname",
+    "getaddrinfo",
+    "ioctl",
+}
+
+FILE_FUNCS = {
+    "open",
+    "close",
+    "read",
+    "write",
+    "fopen",
+    "fclose",
+    "fread",
+    "fwrite",
+    "fgets",
+    "fputs",
+    "fgetc",
+    "fputc",
+    "fprintf",
+    "fscanf",
+}
+
+MEMORY_FUNCS = {
+    "malloc",
+    "calloc",
+    "realloc",
+    "free",
+    "memcpy",
+    "memmove",
+    "memset",
+}
+
+NVRAM_SET_FUNCS = {
+    "nvram_set",
+    "nvram_set_0",
+    "nvram_bufset",
+    "nvram_commit",
+    "nvram_safe_set",
+    "bcm_nvram_set",
+    "_bcm_nvram_set",
+    "envram_set",
+    "setenv",
+    "putenv",
+    "config_set",
+    "cfg_set",
+    "set_config",
+    "write_config",
+    "save_config",
+    "store_config",
+    "acosNvramConfig_set",
+    "acos_nvram_set",
+    "uci_set",
+    "uci_commit",
+    "uci_save",
+    "uci_add_list",
+    "apmib_set",
+    "apmib_update",
+    "apmib_updateFlash",
+    "flash_write",
+    "flash_write_raw_mib",
+}
+
+NVRAM_GET_FUNCS = {
+    "nvram_get",
+    "nvram_bufget",
+    "nvram_safe_get",
+    "nvram_get_int",
+    "bcm_nvram_get",
+    "envram_get",
+    "getenv",
+    "config_get",
+    "cfg_get",
+    "get_config",
+    "read_config",
+    "load_config",
+    "acosNvramConfig_get",
+    "acos_nvram_get",
+    "uci_lookup_ptr",
+    "uci_load",
+    "apmib_get",
+    "flash_read",
+}
+
+SAME_ELF_PERSIST_FUNCS = {
+    "uci_save",
+    "flash_write",
+    "flash_write_raw_mib",
+    "apmib_update",
+    "apmib_updateFlash",
+}
+
+PERSISTENT_WRITE_FUNCS = NVRAM_SET_FUNCS | {
+    "write",
+    "pwrite",
+    "pwrite64",
+    "fwrite",
+    "fputs",
+    "fputc",
+    "fprintf",
+    "vfprintf",
+    "send",
+    "sendto",
+    "sendmsg",
+    "ioctl",
+    "msync",
+}
+
+PERSISTENT_READ_FUNCS = NVRAM_GET_FUNCS | {
+    "read",
+    "pread",
+    "pread64",
+    "fread",
+    "fgets",
+    "fgetc",
+    "fscanf",
+    "recv",
+    "recvfrom",
+    "recvmsg",
+    "ioctl",
+}
+
+LOG_FUNCS = {
+    "printf",
+    "puts",
+    "putchar",
+    "perror",
+    "syslog",
+    "openlog",
+    "closelog",
+    "debug",
+    "log",
+}
+
+FEATURE_ORDER = [
+    "basic_block_count",
+    "instruction_count",
+    "has_loops",
+    "parameter_count",
+    "library_call_count",
+    "param_controls_loop",
+    "param_controls_branch",
+    "param_to_behavior_funcs",
+    "param_contains_string",
+    "network_funcs_count",
+    "file_funcs_count",
+    "memory_funcs_count",
+    "string_funcs_count",
+    "cyclomatic_complexity",
+    "local_var_count",
+    "global_var_count",
+    "const_ref_count",
+    "string_ref_count",
+    "avg_string_length",
+]
