@@ -138,17 +138,17 @@ python3 run_all.py -i ConfigGhost-dataset -o results
 
 | Script | Paper Table & Reported Columns | Workbook Output |
 | :--- | :--- | :--- |
-| `run_caf_identifier.py` | Table III: `Read Det.`, `Write Det.` | `results/table_III_caf_identifier.xlsx` |
-| `run_caf_ablation.py` | Table IV: `Det.` (`LLM-unpaired`, `LLM-paired`, `CAF Identifier-w/o-guard`, `CAF Identifier`) | `results/table_IV_caf_ablation.xlsx` |
-| `run_lca_analyzer.py` | Table V: `Alerts` | `results/table_V_lca_analyzer.xlsx` |
-| `run_bgpc_ablation.py` | Table VI: `Alerts w/o Stage 1`, `Alerts w/ Stage 1`, `Removed` | `results/table_VI_bgpc_ablation.xlsx` |
-| `run_runtime.py` | Table VII: `#Bin`, `CCL (s)`, `SAI (s)`, `FBLG (s)`, `BGPC (s)`, `SGEC (s)`, `Total (s)` | `results/table_VII_runtime.xlsx` |
+| `run_caf_identifier.py` | Table III: `Read Det.`, `Write Det.` | `results/caf_identifier.xlsx` |
+| `run_caf_ablation.py` | Table IV: `Det.` (`LLM-unpaired`, `LLM-paired`, `CAF Identifier-w/o-guard`, `CAF Identifier`) | `results/caf_ablation.xlsx` |
+| `run_lca_analyzer.py` | Table V: `Alerts` | `results/lca_analyzer.xlsx` |
+| `run_bgpc_ablation.py` | Table VI: `Alerts w/o Stage 1`, `Alerts w/ Stage 1`, `Removed` | `results/bgpc_ablation.xlsx` |
+| `run_runtime.py` | Table VII: `#Bin`, `CCL (s)`, `SAI (s)`, `FBLG (s)`, `BGPC (s)`, `SGEC (s)`, `Total (s)` | `results/runtime.xlsx` |
 | `run_all.py` | Tables III–VII (combined) | `results/configghost_ae_results.xlsx` |
 
 ### Output Notes & Useful Options
 
 - **Table VI correspondence:** `Alerts w/ Stage 1` corresponds to `Alerts` in Table V, and `Removed` corresponds to `Removed FP + Removed TP` in Table VI.
-- **Table VII layout:** The cross-vendor block in `table_VII_runtime.xlsx` matches Table VII in the paper. When SaTC images are included, a second block with the same columns is appended below it.
+- **Table VII layout:** The cross-vendor block in `runtime.xlsx` matches Table VII in the paper. When SaTC images are included, a second block with the same columns is appended below it.
 - **Per-image intermediate outputs:** Saved under `results/work/<dataset>/<device>/`, including `candidates.xlsx` (CCL), `config_pairs.xlsx` (SAI), `fblg.xlsx` / `fblg.json` (FBLG), `pruning.json` (BGPC), `vulnerabilities.json` (SGEC), and `stage_timing.json`.
 - **Runtime note:** End-to-end runtime depends primarily on LLM API latency during SAI, while the program-analysis stages (FBLG, BGPC, and SGEC) remain lightweight.
 - **Optional CLI flags:**

@@ -32,11 +32,11 @@ from .tables import (
 from .workspace import build_states, load_states
 
 DEFAULT_XLSX_NAME = "configghost_ae_results.xlsx"
-TABLE3_NAME = "table_III_caf_identifier.xlsx"
-TABLE4_NAME = "table_IV_caf_ablation.xlsx"
-TABLE5_NAME = "table_V_lca_analyzer.xlsx"
-TABLE6_NAME = "table_VI_bgpc_ablation.xlsx"
-TABLE7_NAME = "table_VII_runtime.xlsx"
+TABLE3_NAME = "caf_identifier.xlsx"
+TABLE4_NAME = "caf_ablation.xlsx"
+TABLE5_NAME = "lca_analyzer.xlsx"
+TABLE6_NAME = "bgpc_ablation.xlsx"
+TABLE7_NAME = "runtime.xlsx"
 
 
 def run_caf_identifier(
