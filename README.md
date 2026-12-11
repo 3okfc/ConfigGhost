@@ -73,7 +73,7 @@ All paper experiments in Section IV-A ran on an 8-core, 16-thread Intel Core i7-
 ### Software Dependencies
 
 - **Python:** Python 3.10.12 or newer. Installing the package installs `openpyxl>=3.0`, `pyyaml>=6.0`, and `pyelftools>=0.30`.
-- **Firmware extraction tools:** Binwalk 2.3.3, `sasquatch`, `jefferson`, `ubi_reader`, `squashfs-tools`, `mtd-utils`, `p7zip-full`, `cabextract`, `sleuthkit`, and standard archive utilities such as `gzip`, `bzip2`, `tar`, `unzip`, `cpio`, and `xz-utils`.
+- **Firmware extraction tools:** Binwalk 2.3.3, `sasquatch` (unsquashfs 4.3; the 4.5.1 package cannot extract some vendor SquashFS images), `jefferson`, `ubi_reader`, `squashfs-tools`, `mtd-utils`, `p7zip-full`, `cabextract`, `sleuthkit`, and standard archive utilities such as `gzip`, `bzip2`, `tar`, `unzip`, `cpio`, and `xz-utils`.
 - **IDA Pro:** Headless IDA Pro 9.3 via `idat`. The resolver searches `ida_path` in `config/default.yaml`, then `IDAT64_PATH`, then `IDA_PATH`, then `$HOME/ida-pro-9.3`, and finally `$HOME/ida-pro-9.0`.
 - **LLM API endpoint (SAI):** An LLM API endpoint (OpenAI, DeepSeek, Anthropic, Gemini, Grok, or any OpenAI-compatible Chat Completions gateway).
 

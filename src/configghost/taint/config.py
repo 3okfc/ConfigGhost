@@ -94,9 +94,6 @@ def _load_source_functions_from_excel() -> List[SourceConfig]:
         item_sig = (item.returns_value, item.tainted_param)
         builtin_sig = (builtin_cfg.returns_value, builtin_cfg.tainted_param) if builtin_cfg else None
         if builtin_cfg is not None and not item.matched and item_sig != builtin_sig:
-            print(f"[ConfigGhost][WARN] ignoring unmatched Excel override for "
-                  f"'{item.name}' (excel={item_sig} vs builtin={builtin_sig}); "
-                  f"using built-in definition")
             continue
         excel_sources.append(
             SourceConfig(
